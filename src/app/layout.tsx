@@ -2,6 +2,8 @@ import { Geist_Mono } from "next/font/google";
 import { gilroy } from "./fonts";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
+import JsonLd from "@/components/JsonLd";
+import { graph, organizationSchema, websiteSchema } from "@/lib/schema";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -90,6 +92,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={gilroy.variable}>
       <body className={`${geistMono.variable} font-gilroy antialiased`}>
+        <JsonLd data={graph([organizationSchema(), websiteSchema()])} />
         {children}
       </body>
     </html>

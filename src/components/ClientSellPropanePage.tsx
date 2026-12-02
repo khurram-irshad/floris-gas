@@ -9,6 +9,7 @@ import PartnerBenefits from "@/components/sections/PartnerBenefits"
 import HowItWorks from "@/components/sections/HowItWorks"
 // import ReadyToStartEarning from '@/components/sections/ReadyToStartEarning';
 import ResidentialFAQSection from "@/components/sections/ResidentialFAQSection"
+import { partnerFaqs } from "@/data/faqs"
 import ReadyToSellPropaneCTA from "@/components/sections/ReadyToSellPropaneCTA"
 import TestimonialsSection from "@/components/sections/TestimonialsSection"
 import CallToActionSection from "@/components/sections/CallToActionSection"
@@ -24,7 +25,10 @@ export default function SellPropanePage() {
         <HowItWorks />
         <PartnerBenefits />
         <WhatYouGetAsPartner />
-        <ResidentialFAQSection />
+        <ResidentialFAQSection
+          faqs={partnerFaqs}
+          description="Find answers to the most common questions about becoming an authorised FloriGas propane retailer, including pricing, equipment, and support."
+        />
         <ReadyToSellPropaneCTA />
         <TestimonialsSection />
         <CallToActionSection />

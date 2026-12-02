@@ -10,10 +10,14 @@ import CallToActionSection from "@/components/sections/CallToActionSection"
 import ResidentialFAQSection from "@/components/sections/ResidentialFAQSection"
 import NextSuccessStoryCTA from "@/components/sections/NextSuccessStoryCTA"
 
-// NOTE: This page is temporarily disabled but code is preserved for future use
+import { notFound } from "next/navigation"
+
+// NOTE: This page is temporarily disabled but code is preserved for future use.
+// It returns a real 404 rather than an empty 200 page, so crawlers and answer
+// engines do not index a blank URL as valid content.
 export default function CaseStudiesPage() {
-  // Return null to disable the page while keeping all code intact
-  return null
+  // Disabled: serve a 404 instead of a blank page.
+  notFound()
 
   /* COMMENTED OUT - Can be uncommented in the future if needed
   return (

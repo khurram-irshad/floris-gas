@@ -1,5 +1,14 @@
 import CommercialPage from "@/components/ClientCommercialPage";
 import type { Metadata, Viewport } from "next";
+import JsonLd from "@/components/JsonLd";
+import { commercialFaqs } from "@/data/faqs";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  graph,
+  serviceSchema,
+  webPageSchema,
+} from "@/lib/schema";
 
 export function generateViewport(): Viewport {
   return {
@@ -68,5 +77,39 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-  return <CommercialPage />;
+  return (
+    <>
+      <JsonLd
+        data={graph([
+          webPageSchema({
+            name: "Commercial Propane Delivery in Florida | FloriGas",
+            description:
+              "Commercial propane delivery and service for restaurants, hotels, construction sites, agriculture, warehousing and industrial facilities.",
+            path: "/commercial",
+          }),
+          serviceSchema({
+            name: "Commercial propane delivery",
+            description:
+              "Commercial propane delivery and service for restaurants, hotels, construction sites, agriculture, warehousing and industrial facilities.",
+            url: "https://florigas.us/commercial",
+            serviceType: "Commercial propane delivery",
+            offers: [
+              "Bulk propane delivery",
+              "Forklift cylinder service",
+              "Construction site propane",
+              "Restaurant and hospitality propane",
+              "Agricultural propane",
+              "Multi-site commercial accounts",
+            ],
+          }),
+          faqSchema(commercialFaqs),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Commercial", path: "/commercial" },
+          ]),
+        ])}
+      />
+      <CommercialPage />
+    </>
+  );
 }

@@ -51,36 +51,28 @@ export default function Footer() {
             <h3 className="footer-column-title">Services</h3>
             <ul className="footer-links">
               <li>
-                <a
-                  href="residential"
+                <Link
+                  href="/residential"
                   className="footer-link"
                 >
                   Residential
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="commercial"
+                <Link
+                  href="/commercial"
                   className="footer-link"
                 >
                   Commercial
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="sell-propane"
+                <Link
+                  href="/sell-propane"
                   className="footer-link"
                 >
                   Sell Propane
-                </a>
-              </li>
-              <li>
-                <a
-                  href="about"
-                  className="footer-link"
-                >
-                  About Us
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -103,6 +95,14 @@ export default function Footer() {
                   className="footer-link"
                 >
                   Find A Location
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/propane"
+                  className="footer-link"
+                >
+                  Propane Locations
                 </Link>
               </li>
               <li>

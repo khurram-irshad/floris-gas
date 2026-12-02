@@ -1,44 +1,66 @@
 import { MetadataRoute } from "next"
+import { cities, getStates } from "@/lib/locations"
+
+const baseUrl = "https://florigas.us"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://florigas.us"
+  const lastModified = new Date()
 
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
+  const core: MetadataRoute.Sitemap = [
+    { url: baseUrl, lastModified, changeFrequency: "monthly", priority: 1 },
     {
       url: `${baseUrl}/commercial`,
-      lastModified: new Date(),
+      lastModified,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/residential`,
-      lastModified: new Date(),
+      lastModified,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/propane`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/sell-propane`,
-      lastModified: new Date(),
+      lastModified,
       changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/find-location`,
+      lastModified,
+      changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: new Date(),
+      lastModified,
       changeFrequency: "monthly",
       priority: 0.7,
     },
-    {
-      url: `${baseUrl}/find-location`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
   ]
+
+  const statePages: MetadataRoute.Sitemap = getStates().map((state) => ({
+    url: `${baseUrl}/propane/${state.stateSlug}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }))
+
+  // Cities with more locations get a higher priority so crawl budget lands on
+  // the pages most likely to satisfy a local query.
+  const cityPages: MetadataRoute.Sitemap = cities.map((city) => ({
+    url: `${baseUrl}/propane/${city.stateSlug}/${city.citySlug}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: city.stations.length >= 20 ? 0.7 : city.stations.length >= 5 ? 0.6 : 0.5,
+  }))
+
+  return [...core, ...statePages, ...cityPages]
 }
