@@ -1,5 +1,14 @@
 import ResidentialPage from "@/components/ClientResidentialPage";
 import type { Metadata, Viewport } from "next";
+import JsonLd from "@/components/JsonLd";
+import { residentialFaqs } from "@/data/faqs";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  graph,
+  serviceSchema,
+  webPageSchema,
+} from "@/lib/schema";
 
 export function generateViewport(): Viewport {
   return {
@@ -68,5 +77,39 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-  return <ResidentialPage />;
+  return (
+    <>
+      <JsonLd
+        data={graph([
+          webPageSchema({
+            name: "Residential Propane Delivery | Home Propane Services | FloriGas",
+            description:
+              "Reliable residential propane delivery for homes, including heating, cooking, water heating, tank installation and safety inspections.",
+            path: "/residential",
+          }),
+          serviceSchema({
+            name: "Residential propane delivery",
+            description:
+              "Reliable residential propane delivery for homes, including heating, cooking, water heating, tank installation and safety inspections.",
+            url: "https://florigas.us/residential",
+            serviceType: "Residential propane delivery",
+            offers: [
+              "Propane tank installation",
+              "Automatic propane delivery",
+              "Will-call propane delivery",
+              "Emergency propane refill",
+              "Propane leak detection",
+              "Annual safety inspection",
+            ],
+          }),
+          faqSchema(residentialFaqs),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Residential", path: "/residential" },
+          ]),
+        ])}
+      />
+      <ResidentialPage />
+    </>
+  );
 }

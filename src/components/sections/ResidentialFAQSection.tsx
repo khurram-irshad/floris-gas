@@ -2,56 +2,25 @@
 
 import { useState } from "react"
 import Image from "next/image"
+import { residentialFaqs } from "@/data/faqs"
+import type { FaqEntry } from "@/lib/schema"
 import "./ResidentialFAQSection.css"
 
-const faqData = [
-  {
-    id: 1,
-    question: "What residential propane services does FloriGas offer?",
-    answer:
-      "We provide comprehensive residential propane services including tank installation, regular delivery schedules, emergency refills, leak detection, safety inspections, and 24/7 customer support for all your home propane needs.",
-  },
-  {
-    id: 2,
-    question: "How can I get started with FloriGas?",
-    answer:
-      "Request a FREE quote today to explore our competitive pricing and superior service offerings.",
-  },
-  {
-    id: 3,
-    question:
-      "How can I benefit from FloriGas&apos; residential propane service?",
-    answer:
-      "Our residential propane service offers reliable energy for heating, cooking, and hot water. You&apos;ll enjoy consistent supply, competitive pricing, professional installation, regular maintenance, and peace of mind with our safety-first approach.",
-  },
-  {
-    id: 4,
-    question: "What commercial propane services does FloriGas offer?",
-    answer:
-      "We provide tailored commercial solutions including bulk propane delivery, fleet fueling, forklift services, construction site supply, restaurant and hospitality services, and industrial applications with flexible delivery schedules.",
-  },
-  {
-    id: 5,
-    question: "How can I sell propane at my location with FloriGas?",
-    answer:
-      "Partner with us to become an authorized FloriGas retailer. We provide training, marketing support, competitive wholesale pricing, reliable supply chain, and ongoing business development assistance to help grow your propane sales.",
-  },
-  {
-    id: 6,
-    question: "How can I contact FloriGas for queries?",
-    answer:
-      "You can reach us through multiple channels: call our customer service line, visit our website contact form, email us directly, or visit any of our local service centers. We&apos;re available 24/7 for emergency services.",
-  },
-  {
-    id: 7,
-    question: "What residential propane services does FloriGas offer?",
-    answer:
-      "We provide comprehensive residential propane services including tank installation, regular delivery schedules, emergency refills, leak detection, safety inspections, and 24/7 customer support for all your home propane needs.",
-  },
-]
+interface ResidentialFAQSectionProps {
+  /** Defaults to the residential set; pass a different set per page so the
+   *  rendered questions always match that page's FAQPage JSON-LD. */
+  faqs?: FaqEntry[]
+  title?: string
+  description?: string
+}
 
-export default function ResidentialFAQSection() {
-  const [openItem, setOpenItem] = useState<number | null>(2) // Second item open by default
+export default function ResidentialFAQSection({
+  faqs = residentialFaqs,
+  title = "Frequently Asked Questions:",
+  description = "Find answers to the most common questions about FloriGas propane service, including coverage, pricing, and how to get started.",
+}: ResidentialFAQSectionProps) {
+  const faqData = faqs.map((faq, index) => ({ id: index, ...faq }))
+  const [openItem, setOpenItem] = useState<number | null>(0)
 
   const toggleItem = (id: number) => {
     setOpenItem((prev) => (prev === id ? null : id))
@@ -61,11 +30,8 @@ export default function ResidentialFAQSection() {
     <section className="residential-faq-section">
       <div className="residential-faq-container">
         <div className="residential-faq-header">
-          <h2 className="residential-faq-title">Frequently Asked Questions:</h2>
-          <p className="residential-faq-description">
-            Find answers to the most common questions about FloriGas, including
-            features, pricing, and how to get started.
-          </p>
+          <h2 className="residential-faq-title">{title}</h2>
+          <p className="residential-faq-description">{description}</p>
         </div>
 
         <div className="residential-faq-list">

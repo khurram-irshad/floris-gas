@@ -1,5 +1,8 @@
 import FindLocationPage from "@/components/ClientFindLocationPage";
 import type { Metadata, Viewport } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
+import { cities, stations } from "@/lib/locations";
 
 export function generateViewport(): Viewport {
   return {
@@ -68,5 +71,26 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-  return <FindLocationPage />;
+  return (
+    <>
+      <JsonLd
+        data={graph([
+          webPageSchema({
+            name: "Find a FloriGas Location | Propane Service Near You",
+            description: `Search ${stations.length.toLocaleString(
+              "en-US"
+            )} FloriGas propane refill and exchange locations across ${
+              cities.length
+            } cities in Florida, Georgia, Texas and South Carolina.`,
+            path: "/find-location",
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Find a Location", path: "/find-location" },
+          ]),
+        ])}
+      />
+      <FindLocationPage />
+    </>
+  );
 }

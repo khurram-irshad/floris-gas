@@ -1,5 +1,14 @@
 import SellPropanePage from "@/components/ClientSellPropanePage";
 import type { Metadata, Viewport } from "next";
+import JsonLd from "@/components/JsonLd";
+import { partnerFaqs } from "@/data/faqs";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  graph,
+  serviceSchema,
+  webPageSchema,
+} from "@/lib/schema";
 
 export function generateViewport(): Viewport {
   return {
@@ -68,5 +77,39 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-  return <SellPropanePage />;
+  return (
+    <>
+      <JsonLd
+        data={graph([
+          webPageSchema({
+            name: "Sell Propane | Partner With FloriGas",
+            description:
+              "Become an authorized FloriGas propane retailer with wholesale pricing, equipment supply, staff training and marketing support.",
+            path: "/sell-propane",
+          }),
+          serviceSchema({
+            name: "Propane retail partnership",
+            description:
+              "Become an authorized FloriGas propane retailer with wholesale pricing, equipment supply, staff training and marketing support.",
+            url: "https://florigas.us/sell-propane",
+            serviceType: "Propane wholesale and retail partnership",
+            offers: [
+              "Wholesale propane pricing",
+              "Cylinder and equipment supply",
+              "Staff safety training",
+              "Point-of-sale marketing support",
+              "Scheduled restocking",
+              "Dedicated account manager",
+            ],
+          }),
+          faqSchema(partnerFaqs),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Sell Propane", path: "/sell-propane" },
+          ]),
+        ])}
+      />
+      <SellPropanePage />
+    </>
+  );
 }

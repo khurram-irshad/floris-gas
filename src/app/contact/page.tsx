@@ -1,5 +1,7 @@
 import ContactPage from "@/components/ClientContactPage";
 import type { Metadata, Viewport } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema, CONTACT, graph, ORG_ID, SITE_URL } from "@/lib/schema";
 
 export function generateViewport(): Viewport {
   return {
@@ -68,5 +70,32 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-  return <ContactPage />;
+  return (
+    <>
+      <JsonLd
+        data={graph([
+          {
+            "@type": "ContactPage",
+            "@id": `${SITE_URL}/contact#webpage`,
+            url: `${SITE_URL}/contact`,
+            name: "Contact FloriGas | Propane Service & Delivery",
+            description:
+              "Contact FloriGas for propane delivery, service inquiries or partnership questions across Florida, Georgia, Texas and South Carolina.",
+            about: { "@id": ORG_ID },
+            inLanguage: "en-US",
+            mainEntity: {
+              "@id": ORG_ID,
+              telephone: CONTACT.tollFree,
+              email: CONTACT.email,
+            },
+          },
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ]),
+        ])}
+      />
+      <ContactPage />
+    </>
+  );
 }
