@@ -171,15 +171,23 @@ export function webPageSchema(input: {
   }
 }
 
-/** A single propane retail location. Phone and price are deliberately absent. */
-function stationSchema(station: Station): Json {
+/**
+ * A single propane retail location.
+ *
+ * Phone, price and opening hours are deliberately absent: every record in the
+ * export carries an identical placeholder for each, so emitting them would be
+ * fabricated precision - which Google penalises far more harshly in structured
+ * data than in prose. Google flags them as missing recommended fields; that
+ * warning is preferred to inventing the values.
+ */
+function stationSchema(station: Station, cityName: string): Json {
   return {
     "@type": "GasStation",
     name: station.name,
     address: {
       "@type": "PostalAddress",
       streetAddress: station.streetAddress || undefined,
-      addressLocality: station.city,
+      addressLocality: cityName,
       addressRegion: station.state,
       postalCode: station.zipCode || undefined,
       addressCountry: "US",
@@ -218,7 +226,7 @@ export function cityLocationsSchema(
     itemListElement: shown.map((station, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      item: stationSchema(station),
+      item: stationSchema(station, city.cityName),
     })),
   }
 }
