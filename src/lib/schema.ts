@@ -33,6 +33,18 @@ export const HQ = {
   addressCountry: "US",
 } as const
 
+/** Head office coordinates, from the Business Profile's map pin. */
+export const HQ_GEO = { latitude: 25.7996, longitude: -80.2422283 } as const
+
+/**
+ * Canonical Google Maps URL for the business, built from the listing's CID.
+ * Used as both `hasMap` and a `sameAs` entry: it is the statement that this
+ * website and that Business Profile are one and the same entity, which is
+ * what lets the city pages draw on the profile's local authority.
+ */
+export const GOOGLE_MAPS_URL =
+  "https://maps.google.com/?cid=8246693722136589093"
+
 type Json = Record<string, unknown>
 
 /**
@@ -65,6 +77,12 @@ export function organizationSchema(): Json {
       "@type": "PostalAddress",
       ...HQ,
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      ...HQ_GEO,
+    },
+    hasMap: GOOGLE_MAPS_URL,
+    sameAs: [GOOGLE_MAPS_URL],
     areaServed: ["Florida", "Georgia", "Texas", "South Carolina"].map((name) => ({
       "@type": "State",
       name,
