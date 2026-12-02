@@ -20,11 +20,34 @@ export const CONTACT = {
   email: "info@florigas.us",
 } as const
 
+/**
+ * Head office, taken from the company's verified Google Business Profile.
+ * It must stay byte-identical to the address and phone shown there: Google
+ * cross-references the two, and a mismatch weakens local ranking.
+ */
+export const HQ = {
+  streetAddress: "2540 NW 29th Ave",
+  addressLocality: "Miami",
+  addressRegion: "FL",
+  postalCode: "33142",
+  addressCountry: "US",
+} as const
+
 type Json = Record<string, unknown>
 
+/**
+ * Typed as LocalBusiness (a subtype of Organization) now that a real, verified
+ * street address exists, so every `{ "@id": ORG_ID }` reference elsewhere still
+ * resolves. LocalBusiness carries a PostalAddress, which is materially stronger
+ * for local ranking than areaServed alone.
+ *
+ * No `aggregateRating` is emitted. The company has 88 Google reviews, but
+ * Google's structured-data policy forbids a site marking up ratings about
+ * itself, and copying Google's own score into the page would breach it.
+ */
 export function organizationSchema(): Json {
   return {
-    "@type": "Organization",
+    "@type": "LocalBusiness",
     "@id": ORG_ID,
     name: "FloriGas",
     legalName: "FloriGas Inc",
@@ -38,6 +61,10 @@ export function organizationSchema(): Json {
       "FloriGas Inc is a full-service propane supplier providing residential and commercial propane delivery, tank installation, safety inspections and propane refill and exchange across Florida, Georgia, Texas and South Carolina.",
     email: CONTACT.email,
     telephone: CONTACT.local,
+    address: {
+      "@type": "PostalAddress",
+      ...HQ,
+    },
     areaServed: ["Florida", "Georgia", "Texas", "South Carolina"].map((name) => ({
       "@type": "State",
       name,
