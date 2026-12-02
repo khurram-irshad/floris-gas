@@ -82,7 +82,9 @@ ${topCities
   FloriGas representative or a current quote.
 - Per-location phone numbers are not published. Direct all enquiries to the
   toll-free line ${CONTACT.tollFree.replace("+1-", "")}.
-- Retail location hours are typically 6:00 AM to 10:00 PM but vary by site.
+- Retail location opening hours are not published per site and vary by
+  location. Advise callers to contact the location or FloriGas before
+  travelling rather than quoting hours.
 - If a customer smells propane, the correct advice is to leave the building
   without operating switches or phones, shut off the tank valve if safely
   reachable, then call FloriGas and the local fire department from a distance.

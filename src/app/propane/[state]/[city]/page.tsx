@@ -203,6 +203,7 @@ export default async function CityPage({ params }: PageProps) {
               Every location below offers propane refill, where you pay for the
               gas volume actually dispensed into your own tank, and propane tank
               exchange, where you swap an empty cylinder for a full one.
+              Opening hours vary by location, so call ahead before travelling.
               {isCapped
                 ? ` ${city.cityName} has ${count} locations in total; the ${shown.length} closest to the city centre are listed here. Use the location search to find the one nearest a specific address.`
                 : ""}
@@ -220,9 +221,6 @@ export default async function CityPage({ params }: PageProps) {
                     )}
                     {city.cityName}, {station.state} {station.zipCode}
                   </address>
-                  {station.hours && (
-                    <p className="loc-station-hours">Hours: {station.hours}</p>
-                  )}
                   {station.services.length > 0 && (
                     <div className="loc-tags">
                       {station.services.map((service) => (
